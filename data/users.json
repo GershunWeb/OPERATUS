@@ -1,0 +1,313 @@
+{
+  "users": [
+    {
+      "id": "38c7c742-b4cc-4a78-b3a8-aebb583b04c3",
+      "userName": "даниил",
+      "email": "sobaka@icloud.com",
+      "businessName": "DURECS",
+      "passwordHash": "5200be2bb11daecaac7bcc1ab14d520f578f71223cdfca3c7d775424c3091baf",
+      "registeredAt": "2026-05-14T16:12:03.925Z",
+      "profile": {
+        "userName": "даниил",
+        "email": "sobaka@icloud.com",
+        "businessName": "DURECS",
+        "registeredAt": "2026-05-14T16:12:03.925Z",
+        "metrics": {
+          "revenueCents": 10000000,
+          "profitCents": 1000000,
+          "aiThreads": 0,
+          "openInvoices": 0,
+          "overdueInvoices": 0,
+          "savedHours": 0
+        },
+        "integrations": 0,
+        "connectedIntegrations": [],
+        "team": [],
+        "onboarding": {
+          "businessProfile": false,
+          "integrations": false,
+          "approvals": false,
+          "team": false
+        },
+        "subscriptionPlan": "Базовый",
+        "approvals": [],
+        "reports": []
+      },
+      "registrationContext": {
+        "at": "2026-05-14T16:12:04.211Z",
+        "ip": "::1",
+        "region": "ru; Europe/Moscow",
+        "timeZone": "Europe/Moscow",
+        "language": "ru",
+        "device": {
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15",
+          "platform": "MacIntel",
+          "vendor": "Apple Computer, Inc.",
+          "screen": "2240x1260"
+        }
+      },
+      "loginEvents": [
+        {
+          "at": "2026-05-14T16:12:04.211Z",
+          "ip": "::1",
+          "region": "ru; Europe/Moscow",
+          "timeZone": "Europe/Moscow",
+          "language": "ru",
+          "device": {
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15",
+            "platform": "MacIntel",
+            "vendor": "Apple Computer, Inc.",
+            "screen": "2240x1260"
+          }
+        },
+        {
+          "at": "2026-05-14T16:14:15.531Z",
+          "ip": "::1",
+          "region": "ru; Europe/Moscow",
+          "timeZone": "Europe/Moscow",
+          "language": "ru",
+          "device": {
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15",
+            "platform": "MacIntel",
+            "vendor": "Apple Computer, Inc.",
+            "screen": "2240x1260"
+          }
+        }
+      ],
+      "lastLoginAt": "2026-05-14T16:14:15.531Z",
+      "lastLoginContext": {
+        "at": "2026-05-14T16:14:15.531Z",
+        "ip": "::1",
+        "region": "ru; Europe/Moscow",
+        "timeZone": "Europe/Moscow",
+        "language": "ru",
+        "device": {
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15",
+          "platform": "MacIntel",
+          "vendor": "Apple Computer, Inc.",
+          "screen": "2240x1260"
+        }
+      }
+    },
+    {
+      "id": "9fd90255-fb12-4721-94d2-eee8efb0d95d",
+      "userName": "вова",
+      "email": "a@icloud.com",
+      "businessName": "GERSCORP",
+      "password": "12345677",
+      "passwordHash": "79c24954807c83c719a99fa71958ad1afb7b17a2fe03d4773d383797dfcbfbf3",
+      "registeredAt": "2026-05-14T16:30:17.735Z",
+      "profile": {
+        "userName": "вова",
+        "email": "a@icloud.com",
+        "businessName": "GERSCORP",
+        "registeredAt": "2026-05-14T16:30:17.735Z",
+        "metrics": {
+          "revenueCents": 100000000,
+          "profitCents": 1200000,
+          "aiThreads": 0,
+          "openInvoices": 0,
+          "overdueInvoices": 0,
+          "savedHours": 0
+        },
+        "integrations": 0,
+        "connectedIntegrations": [],
+        "team": [],
+        "onboarding": {
+          "businessProfile": false,
+          "integrations": false,
+          "approvals": false,
+          "team": false
+        },
+        "subscriptionPlan": "Базовый",
+        "approvals": [],
+        "reports": []
+      },
+      "registrationContext": {
+        "at": "2026-05-14T16:30:17.962Z",
+        "ip": "::1",
+        "region": "ru; Europe/Moscow",
+        "timeZone": "Europe/Moscow",
+        "language": "ru",
+        "device": {
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15",
+          "platform": "MacIntel",
+          "vendor": "Apple Computer, Inc.",
+          "screen": "2240x1260"
+        }
+      },
+      "loginEvents": [
+        {
+          "at": "2026-05-14T16:30:17.962Z",
+          "ip": "::1",
+          "region": "ru; Europe/Moscow",
+          "timeZone": "Europe/Moscow",
+          "language": "ru",
+          "device": {
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15",
+            "platform": "MacIntel",
+            "vendor": "Apple Computer, Inc.",
+            "screen": "2240x1260"
+          }
+        },
+        {
+          "at": "2026-05-20T10:12:08.004Z",
+          "ip": "::1",
+          "region": "ru; Europe/Moscow",
+          "timeZone": "Europe/Moscow",
+          "language": "ru",
+          "device": {
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15",
+            "platform": "MacIntel",
+            "vendor": "Apple Computer, Inc.",
+            "screen": "2240x1260"
+          }
+        }
+      ],
+      "lastLoginAt": "2026-05-20T10:12:08.004Z",
+      "lastLoginContext": {
+        "at": "2026-05-20T10:12:08.004Z",
+        "ip": "::1",
+        "region": "ru; Europe/Moscow",
+        "timeZone": "Europe/Moscow",
+        "language": "ru",
+        "device": {
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15",
+          "platform": "MacIntel",
+          "vendor": "Apple Computer, Inc.",
+          "screen": "2240x1260"
+        }
+      }
+    },
+    {
+      "id": "3fbacf64-3e71-4923-9f62-e39ba16cf997",
+      "userName": "боб",
+      "email": "b@icloud.com",
+      "businessName": "OPERATUS",
+      "password": "12345678",
+      "passwordHash": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
+      "registeredAt": "2026-05-20T10:42:45.392Z",
+      "profile": {
+        "userName": "боб",
+        "email": "b@icloud.com",
+        "businessName": "OPERATUS",
+        "registeredAt": "2026-05-20T10:42:45.392Z",
+        "metrics": {
+          "revenueCents": 300000000,
+          "profitCents": 10000000,
+          "aiThreads": 0,
+          "openInvoices": 0,
+          "overdueInvoices": 0,
+          "savedHours": 0
+        },
+        "integrations": 0,
+        "connectedIntegrations": [],
+        "team": [],
+        "onboarding": {
+          "businessProfile": false,
+          "integrations": false,
+          "approvals": false,
+          "team": false
+        },
+        "subscriptionPlan": "Базовый",
+        "invoices": [],
+        "purchases": [],
+        "approvals": [],
+        "reports": []
+      },
+      "registrationContext": {
+        "at": "2026-05-20T10:42:45.601Z",
+        "ip": "::1",
+        "region": "ru; Europe/Moscow",
+        "timeZone": "Europe/Moscow",
+        "language": "ru",
+        "device": {
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15",
+          "platform": "MacIntel",
+          "vendor": "Apple Computer, Inc.",
+          "screen": "2240x1260"
+        }
+      },
+      "loginEvents": [
+        {
+          "at": "2026-05-20T10:42:45.601Z",
+          "ip": "::1",
+          "region": "ru; Europe/Moscow",
+          "timeZone": "Europe/Moscow",
+          "language": "ru",
+          "device": {
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15",
+            "platform": "MacIntel",
+            "vendor": "Apple Computer, Inc.",
+            "screen": "2240x1260"
+          }
+        }
+      ]
+    },
+    {
+      "id": "517f8b41-7679-4eab-8b6d-eb0a02b6bfb7",
+      "userName": "demo@orbitron.app",
+      "email": "demo@orbitron.app",
+      "businessName": "e",
+      "password": "demo12345",
+      "passwordHash": "51459c23ca91ebce271449dd8b5c26751c99039c2ae4c628067898ca0e104039",
+      "registeredAt": "2026-05-21T09:19:59.703Z",
+      "profile": {
+        "userName": "demo@orbitron.app",
+        "email": "demo@orbitron.app",
+        "businessName": "e",
+        "registeredAt": "2026-05-21T09:19:59.703Z",
+        "metrics": {
+          "revenueCents": 2000000,
+          "profitCents": 500000,
+          "aiThreads": 0,
+          "openInvoices": 0,
+          "overdueInvoices": 0,
+          "savedHours": 0
+        },
+        "integrations": 0,
+        "connectedIntegrations": [],
+        "team": [],
+        "onboarding": {
+          "businessProfile": false,
+          "integrations": false,
+          "approvals": false,
+          "team": false
+        },
+        "subscriptionPlan": "Базовый",
+        "invoices": [],
+        "purchases": [],
+        "approvals": [],
+        "reports": []
+      },
+      "registrationContext": {
+        "at": "2026-05-21T09:19:59.960Z",
+        "ip": "::1",
+        "region": "ru-RU; Europe/Moscow",
+        "timeZone": "Europe/Moscow",
+        "language": "ru-RU",
+        "device": {
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+          "platform": "MacIntel",
+          "vendor": "Google Inc.",
+          "screen": "2240x1260"
+        }
+      },
+      "loginEvents": [
+        {
+          "at": "2026-05-21T09:19:59.960Z",
+          "ip": "::1",
+          "region": "ru-RU; Europe/Moscow",
+          "timeZone": "Europe/Moscow",
+          "language": "ru-RU",
+          "device": {
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+            "platform": "MacIntel",
+            "vendor": "Google Inc.",
+            "screen": "2240x1260"
+          }
+        }
+      ]
+    }
+  ]
+}
