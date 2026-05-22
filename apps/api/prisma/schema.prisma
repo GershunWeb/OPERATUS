@@ -1,0 +1,291 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  OWNER
+  MANAGER
+  EMPLOYEE
+}
+
+enum IntegrationType {
+  WHATSAPP
+  TELEGRAM
+  CRM
+  BANK
+  GOOGLE_WORKSPACE
+  POS
+  EMAIL
+  DOCUMENTS
+}
+
+enum IntegrationStatus {
+  DISCONNECTED
+  CONNECTED
+  DEGRADED
+  ERROR
+}
+
+enum Channel {
+  WHATSAPP
+  TELEGRAM
+  EMAIL
+  DASHBOARD
+}
+
+enum MessageDirection {
+  INBOUND
+  OUTBOUND
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  OVERDUE
+  PAID
+  VOID
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  WAITING
+  DONE
+}
+
+enum PurchaseOrderStatus {
+  PENDING_APPROVAL
+  ORDERED
+  RECEIVED
+  CANCELLED
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String
+  passwordHash String
+  locale       String       @default("ru")
+  memberships  Membership[]
+  sessions     Session[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model Session {
+  id               String    @id @default(cuid())
+  userId           String
+  refreshTokenHash String
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt        DateTime  @default(now())
+}
+
+model Business {
+  id             String          @id @default(cuid())
+  name           String
+  locale         String          @default("ru")
+  currency       String          @default("RUB")
+  memberships    Membership[]
+  customers      Customer[]
+  integrations   Integration[]
+  conversations  Conversation[]
+  messages       Message[]
+  invoices       Invoice[]
+  expenses       Expense[]
+  products       Product[]
+  purchaseOrders PurchaseOrder[]
+  tasks          Task[]
+  auditLogs      AuditLog[]
+  notifications  Notification[]
+  subscription   Subscription?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+model Membership {
+  id         String   @id @default(cuid())
+  userId     String
+  businessId String
+  role       Role
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, businessId])
+  @@index([businessId, role])
+}
+
+model Integration {
+  id          String            @id @default(cuid())
+  businessId  String
+  type        IntegrationType
+  provider    String
+  status      IntegrationStatus @default(DISCONNECTED)
+  scopes      String[]
+  encryptedCredentials Json?
+  lastSyncAt  DateTime?
+  business    Business          @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@unique([businessId, type, provider])
+  @@index([businessId, status])
+}
+
+model Customer {
+  id            String         @id @default(cuid())
+  businessId    String
+  externalId    String?
+  name          String
+  email         String?
+  phone         String?
+  memory        Json           @default("{}")
+  tags          String[]
+  business      Business       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  conversations Conversation[]
+  invoices      Invoice[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@unique([businessId, externalId])
+  @@index([businessId, email])
+}
+
+model Conversation {
+  id         String    @id @default(cuid())
+  businessId String
+  customerId String
+  channel    Channel
+  externalId String
+  summary    String?
+  business   Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customer   Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  messages   Message[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@unique([businessId, channel, externalId])
+  @@index([businessId, updatedAt])
+}
+
+model Message {
+  id             String           @id @default(cuid())
+  businessId     String
+  conversationId String
+  direction      MessageDirection
+  body           String
+  aiGenerated    Boolean          @default(false)
+  business       Business         @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  conversation   Conversation     @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime         @default(now())
+}
+
+model Invoice {
+  id          String        @id @default(cuid())
+  businessId  String
+  customerId  String
+  amountCents Int
+  currency    String
+  description String
+  status      InvoiceStatus @default(DRAFT)
+  dueAt       DateTime?
+  paidAt      DateTime?
+  business    Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customer    Customer      @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  businessId  String
+  category    String
+  vendor      String
+  amountCents Int
+  currency    String
+  occurredAt  DateTime
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+}
+
+model Product {
+  id             String          @id @default(cuid())
+  businessId     String
+  sku            String
+  name           String
+  stock          Int
+  reorderPoint   Int             @default(10)
+  unitCostCents  Int
+  business       Business        @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  purchaseOrders PurchaseOrder[]
+  updatedAt      DateTime        @updatedAt
+
+  @@unique([businessId, sku])
+}
+
+model PurchaseOrder {
+  id         String              @id @default(cuid())
+  businessId String
+  productId  String
+  quantity   Int
+  status     PurchaseOrderStatus @default(PENDING_APPROVAL)
+  business   Business            @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  product    Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt  DateTime            @default(now())
+}
+
+model Task {
+  id          String     @id @default(cuid())
+  businessId  String
+  title       String
+  description String?
+  status      TaskStatus  @default(TODO)
+  priority    Int         @default(1)
+  dueAt       DateTime?
+  business    Business    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Notification {
+  id         String   @id @default(cuid())
+  businessId String
+  title      String
+  body       String
+  readAt     DateTime?
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  businessId String
+  actorId    String?
+  action     String
+  entity     String
+  entityId   String?
+  ip         String?
+  metadata   Json     @default("{}")
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@index([businessId, createdAt])
+}
+
+model Subscription {
+  id                  String   @id @default(cuid())
+  businessId          String   @unique
+  plan                String
+  status              String
+  stripeCustomerId    String?
+  stripeSubscriptionId String?
+  business            Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  updatedAt           DateTime @updatedAt
+}

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: operatus-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: operatus-api
+  template:
+    metadata:
+      labels:
+        app: operatus-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/your-org/operatus-api:latest
+          ports:
+            - containerPort: 4000
+          envFrom:
+            - secretRef:
+                name: operatus-secrets
+          readinessProbe:
+            httpGet:
+              path: /v1/health
+              port: 4000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: operatus-api
+spec:
+  selector:
+    app: operatus-api
+  ports:
+    - port: 4000
+      targetPort: 4000

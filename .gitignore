@@ -1,0 +1,17 @@
+node_modules
+.next
+dist
+apps/**/.next
+apps/**/dist
+packages/**/dist
+apps/api/test/**/*.js
+coverage
+.env
+.env.local
+apps/**/.env
+apps/**/.env.local
+data/users.json
+.DS_Store
+*.log
+tmp
+uploads

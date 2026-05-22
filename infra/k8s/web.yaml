@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: operatus-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: operatus-web
+  template:
+    metadata:
+      labels:
+        app: operatus-web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/your-org/operatus-web:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NEXT_PUBLIC_API_URL
+              value: https://api.operatus.ai/v1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: operatus-web
+spec:
+  selector:
+    app: operatus-web
+  ports:
+    - port: 3000
+      targetPort: 3000

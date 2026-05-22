@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: operatus
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  tls:
+    - hosts:
+        - app.operatus.ai
+        - api.operatus.ai
+      secretName: operatus-tls
+  rules:
+    - host: app.operatus.ai
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: operatus-web
+                port:
+                  number: 3000
+    - host: api.operatus.ai
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: operatus-api
+                port:
+                  number: 4000

@@ -1,0 +1,28 @@
+{
+  "name": "operatus",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Autonomous AI operator for SMB operations.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @operatus/api & npm run dev --workspace @operatus/web",
+    "build": "npm run build --workspace @operatus/shared && npm run build --workspace @operatus/api && npm run build --workspace @operatus/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md,yml,yaml,css}\"",
+    "db:migrate": "npm run prisma:push --workspace @operatus/api",
+    "db:deploy": "npm run prisma:deploy --workspace @operatus/api",
+    "db:seed": "npm run prisma:seed --workspace @operatus/api"
+  },
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3"
+  }
+}
